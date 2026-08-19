@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FruitKart - Great Lakes Fruit Store</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Streamlined fruit ordering application for students at Great Lakes Institute of Management. Order fresh fruits, pay via UPI, and track your delivery.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Local Offline Libraries (100% Local & Instant) -->
+  <script src="js/lib/lucide.min.js"></script>
+  <script src="js/lib/qrcode.min.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i data-lucide="shopping-bag"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Fruit<span>Kart</span></h1>
+          <span class="sub-text">Great Lakes Initiative</span>
+        </div>
+      </div>
+      
+      <nav class="main-nav">
+        <button id="btn-store" class="nav-link active" data-view="store">
+          <i data-lucide="store"></i> Store
+        </button>
+        <button id="btn-admin" class="nav-link" data-view="admin" style="display: none;">
+          <i data-lucide="layout-dashboard"></i> POC Admin
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-cart-trigger" class="cart-trigger-btn">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="app-main" id="main-content">
+    <!-- Component views will be injected here dynamically by app.js -->
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading FruitKart...</p>
+    </div>
+  </main>
+
+  <!-- Cart Slide-Over panel -->
+  <div id="cart-panel" class="slide-panel">
+    <div class="panel-backdrop" id="cart-backdrop"></div>
+    <div class="panel-content">
+      <div class="panel-header">
+        <h2>Your Fruit Basket</h2>
+        <button id="btn-cart-close" class="close-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="panel-body" id="cart-items-container">
+        <!-- Cart items injected here -->
+      </div>
+      <div class="panel-footer" id="cart-footer">
+        <!-- Cart summary and checkout injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal">
+    <div class="modal-backdrop" id="detail-backdrop"></div>
+    <div class="modal-wrapper">
+      <button id="btn-detail-close" class="modal-close-btn"><i data-lucide="x"></i></button>
+      <div class="modal-content" id="detail-modal-body">
+        <!-- Details injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal">
+    <div class="modal-backdrop" id="payment-backdrop"></div>
+    <div class="modal-wrapper payment-wrapper">
+      <button id="btn-payment-close" class="modal-close-btn"><i data-lucide="x"></i></button>
+      <div class="modal-content" id="payment-modal-body">
+        <!-- UPI Checkout screen injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer-bar">
+    <p>&copy; 2026 FruitKart Great Lakes. Managed by MBA Operations & Marketing Club.</p>
+    <button id="btn-admin-portal" class="footer-admin-link">
+      <i data-lucide="shield-check" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 2px;"></i> Operations Portal
+    </button>
+  </footer>
+
+  <!-- Passcode Verification Modal -->
+  <div id="passcode-modal" class="modal">
+    <div class="modal-backdrop" id="passcode-backdrop"></div>
+    <div class="modal-wrapper passcode-wrapper" style="max-width: 380px;">
+      <button id="btn-passcode-close" class="modal-close-btn"><i data-lucide="x"></i></button>
+      <div class="modal-content">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="background-color: var(--primary-light); color: var(--primary); width: 50px; height: 50px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem auto;">
+            <i data-lucide="lock" style="width: 24px; height: 24px;"></i>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800;">Operations Access</h3>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">Enter passcode to access POC dashboard.</p>
+        </div>
+        
+        <form id="passcode-form">
+          <div class="form-group">
+            <label for="passcode-input">Passcode</label>
+            <input type="password" id="passcode-input" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-block-action primary" style="margin-top: 1rem;">
+            Verify & Enter
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- App script entry point -->
+  <script type="module" src="js/app.js?v=11"></script>
+</body>
+</html>
